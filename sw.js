@@ -1,6 +1,6 @@
 /* Évolud · ERBM – cache hors ligne · conçu et développé par Saïd OUFQIR
    Réseau d'abord (mise à jour immédiate), cache si pas de réseau. Changer C à chaque mise en ligne n'est pas nécessaire. */
-const C = 'erbm-v1';
+const C = 'erbm-v2';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => Promise.allSettled(FILES.map(f => c.add(f)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
