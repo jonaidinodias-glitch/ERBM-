@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (window.ErbmDalux) return;
-  var VERSION = 'dalux-auto 1.0 (ERBM 2026.12.1)';
+  var VERSION = 'dalux-auto 1.1 (ERBM 2026.12.1)';
   var K_CFG = 'erbm_dalux_auto_cfg', K_LAST = 'erbm_dalux_auto_last';
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -43,14 +43,10 @@
     return f;
   }
 
-  // logements dont la VT Dalux vient déjà de ce fichier (évite les doublons si un PDF n'a pas pu être rangé)
-  function dejaImporte(nom) {
-    try {
-      var L = HK().logArr ? HK().logArr() : [];
-      for (var i = 0; i < L.length; i++) if (L[i].dalux && L[i].dalux.fichier === nom) return L[i];
-    } catch (e) { }
-    return null;
-  }
+  // anti-doublon par identifiant du fichier Drive (les noms Dalux « 00VTINT - copier1.pdf » se répètent d'un export à l'autre)
+  var K_IDS = 'erbm_dalux_auto_ids';
+  function idsFaits() { return lsGet(K_IDS, {}); }
+  function marqueFait(id) { var m = idsFaits(); m[id] = Date.now(); lsSet(K_IDS, m); }
 
   var enCours = false;
   function run() {
@@ -67,11 +63,8 @@
       var aPrendre = [], suite = Promise.resolve();
       fichiers.forEach(function (f, i) {
         suite = suite.then(function () {
-          var deja = dejaImporte(f.nom);
-          // même fichier déjà importé et pas modifié depuis → on le range sans le réimporter
-          if (deja && (!f.modif || String(f.modif).slice(0, 10) <= String(deja.dalux.importe || ''))) {
-            bilan.doublons++; return robot('ranger', { id: f.id }).catch(function () { });
-          }
+          // ce fichier Drive a déjà été importé (rangement raté la dernière fois) → on le range sans le réimporter
+          if (idsFaits()[f.id]) { bilan.doublons++; return robot('ranger', { id: f.id }).catch(function () { }); }
           t('Robot Dalux : téléchargement ' + (i + 1) + '/' + fichiers.length + ' – ' + f.nom);
           return robot('pdf', { id: f.id }).then(function (p) { aPrendre.push({ f: f, fichier: b64VersFichier(p.b64, f.nom) }); })
             .catch(function (e) { bilan.ko.push(f.nom + ' : ' + (e.message || e)); });
@@ -81,10 +74,11 @@
         bilan.nouveaux = aPrendre.length;
         if (!aPrendre.length) return;
         // un seul passage dans le moteur d'import existant (un seul message pour les non rattachés)
+        var t0 = Date.now();
         return Promise.resolve(HK().importDalux({ files: aPrendre.map(function (x) { return x.fichier; }), value: '' }, false)).then(function () {
           var r = Promise.resolve();
           aPrendre.forEach(function (x) {
-            if (compteDalux(x.f.nom) > 0) { bilan.importes++; r = r.then(function () { return robot('ranger', { id: x.f.id }).catch(function () { }); }); }
+            if (importeDepuis(x.f.nom, t0)) { bilan.importes++; marqueFait(x.f.id); r = r.then(function () { return robot('ranger', { id: x.f.id }).catch(function () { }); }); }
             else bilan.ko.push(x.f.nom);
           });
           return r;
@@ -102,6 +96,10 @@
     }).then(function () { enCours = false; majBouton();  });
   }
 
+  // importé pendant CE passage : un logement porte ce fichier et vient d'être enregistré
+  function importeDepuis(nom, t0) {
+    try { return HK().logArr().some(function (l) { return l.dalux && l.dalux.fichier === nom && (l._u || 0) >= t0; }); } catch (e) { return false; }
+  }
   function compteDalux(nom) {
     try { return HK().logArr().filter(function (l) { return l.dalux && (!nom || l.dalux.fichier === nom); }).length; } catch (e) { return 0; }
   }
