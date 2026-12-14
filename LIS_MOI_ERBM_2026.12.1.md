@@ -90,3 +90,19 @@ Post-it barré dans Ubikey = fait. Post-its libres et jalons : non comptés.
 Testé (Chrome automatisé, iPhone) : suivi avec 4 logements d'essai (retard, fait en retard, aujourd'hui, demain, blocage,
 relance, ouverture du logement), import auto avec un VRAI export Ubikey (S47) via un faux robot : bandeau, import,
 rangement des 2 fichiers, 0 erreur. PAS testé : robot Google v1.1 réel, vraies données du chantier.
+
+---
+# Mise à jour 2026.12.4 – 14/12/2026 (fait par Saïd)
+| Fichier | État |
+|---|---|
+| `vue3d.js` | **nouveau** : 🏙️ Cité en 3D (lecture seule, moteur 3D maison sur canvas, SANS bibliothèque, hors ligne). Bouton « 🏙️ Cité en 3D » dans l'onglet Tableau, ou #cite3d. |
+| `ubikey-auto.js`, `suivi-planning.js`, `realise.js` | boutons regroupés dans une barre en haut de l'écran (#erbmBar) ; Ubikey → ERBM aussi dans Réglages. |
+| `index.html` / `sw.js` | chargement de vue3d.js · cache `erbm-v6`. |
+
+Cité en 3D : une rangée par rue, une maison par logement (ordre des numéros), toit = état (rouge urgent : tâche du planning
+en retard, RDV de VT passé sans VT, livraison dépassée · orange à surveiller : tâche aujourd'hui/demain, VT à valider,
+réserves ouvertes · vert OK · gris pas démarré), façade remplie = avancement des étapes, ATH un peu plus hautes.
+Bulles flottantes cliquables (planning, urgents, aujourd'hui, VT à valider, réserves, réceptionnés). Glisser = tourner,
+molette/pincer = zoom, clic droit/2 doigts = déplacer, appui sur une maison = carte + « Ouvrir la fiche ». Filtres GR/ATH, urgents.
+Testé (Chrome automatisé, iPhone et PC, 154 logements d'essai sur 12 rues) : rendu, rotation, zoom, sélection, ouverture fiche, 0 erreur.
+PAS testé : vraies données, iPhone réel (performance du canvas à vérifier).
