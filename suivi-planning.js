@@ -226,13 +226,19 @@
     f.querySelector('span').style.display = n ? '' : 'none';
     f.title = n ? n + ' tâche(s) du planning en retard' : 'Suivi du planning'; f.setAttribute('aria-label', f.title);
   }
+function barreERBM() {   // barre d'outils des modules ajoutés, en haut de l'écran courant (recréée à chaque affichage) – fait par Saïd
+    var m = document.getElementById('main'); if (!m) return null;
+    var b = document.getElementById('erbmBar');
+    if (!b || b.parentNode !== m) { b = document.createElement('div'); b.id = 'erbmBar'; b.className = 'tools'; b.style.cssText = 'margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px'; m.insertBefore(b, m.firstChild); }
+    return b;
+  }
   function poseBoutons() {
     if (!document.getElementById('esvFab')) {
       var f = document.createElement('button'); f.id = 'esvFab'; f.type = 'button'; f.innerHTML = '🎯<span></span>'; f.onclick = open; document.body.appendChild(f);
     }
     if ((location.hash === '#planning') && !document.getElementById('esvTab')) {
-      var tl = document.querySelector('.tools');
-      if (tl) { var b = document.createElement('button'); b.className = 'b p'; b.id = 'esvTab'; b.type = 'button'; b.textContent = '🎯 Suivi planning (retards)'; b.onclick = open; tl.insertBefore(b, tl.firstChild); }
+      var tl = barreERBM();
+      if (tl) { var b = document.createElement('button'); b.className = 'b p'; b.id = 'esvTab'; b.type = 'button'; b.textContent = '🎯 Suivi planning (retards)'; b.onclick = open; tl.appendChild(b); }
     }
     clearTimeout(minuterie); minuterie = setTimeout(majBadge, 400);
   }

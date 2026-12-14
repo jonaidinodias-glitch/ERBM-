@@ -94,10 +94,23 @@
     b.textContent = enCours ? '⏳ Ubikey → ERBM…' : '🔄 Ubikey → ERBM (auto)';
     b.title = l ? 'Dernier import : ' + l.nom + ' le ' + new Date(l.date).toLocaleString('fr-FR') : 'Importe le dernier planning Ubikey déposé dans le Drive (ERBM_Ubikey)';
     b.disabled = enCours;
+    var r = document.getElementById('eubRunR'); if (r) { r.disabled = enCours; r.title = b.title; }
+  }
+function barreERBM() {   // barre d'outils des modules ajoutés, en haut de l'écran courant (recréée à chaque affichage) – fait par Saïd
+    var m = document.getElementById('main'); if (!m) return null;
+    var b = document.getElementById('erbmBar');
+    if (!b || b.parentNode !== m) { b = document.createElement('div'); b.id = 'erbmBar'; b.className = 'tools'; b.style.cssText = 'margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px'; m.insertBefore(b, m.firstChild); }
+    return b;
   }
   function poseBouton() {
+    // Réglages : à côté de l'import manuel du planning Ubikey
+    var pf = document.querySelector('input.planfile');
+    if (pf && !document.getElementById('eubRunR')) {
+      var lab = pf.closest('label'), tl0 = lab && lab.parentNode;
+      if (tl0) { var r = document.createElement('button'); r.className = 'b p'; r.id = 'eubRunR'; r.type = 'button'; r.textContent = '🔄 Ubikey → ERBM (auto, depuis le Drive)'; r.onclick = run; tl0.insertBefore(r, lab); }
+    }
     if (location.hash !== '#planning' || document.getElementById('eubRun')) return;
-    var tl = document.querySelector('.tools'); if (!tl) return;
+    var tl = barreERBM(); if (!tl) return;
     var b = document.createElement('button'); b.className = 'b p'; b.id = 'eubRun'; b.type = 'button'; b.onclick = run;
     tl.insertBefore(b, tl.firstChild); maj();
   }

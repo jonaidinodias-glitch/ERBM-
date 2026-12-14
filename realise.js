@@ -183,6 +183,12 @@
   function fermer() { var d = document.getElementById('erzDlg'); if (d) d.remove(); document.removeEventListener('keydown', echap); if (location.hash === '#realise') history.replaceState(null, '', location.pathname + '#tableau'); }
 
   // ---------- boutons d'accès
+function barreERBM() {   // barre d'outils des modules ajoutés, en haut de l'écran courant (recréée à chaque affichage) – fait par Saïd
+    var m = document.getElementById('main'); if (!m) return null;
+    var b = document.getElementById('erbmBar');
+    if (!b || b.parentNode !== m) { b = document.createElement('div'); b.id = 'erbmBar'; b.className = 'tools'; b.style.cssText = 'margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px'; m.insertBefore(b, m.firstChild); }
+    return b;
+  }
   function poseBoutons() {
     if (!document.getElementById('erzFab')) {
       var f = document.createElement('button'); f.id = 'erzFab'; f.type = 'button'; f.title = 'Réalisé jour par jour'; f.setAttribute('aria-label', 'Réalisé jour par jour');
@@ -190,7 +196,7 @@
     }
     var h = location.hash || '#tableau';
     if (h === '#tableau' && !document.getElementById('erzTab')) {
-      var t = document.querySelector('main .tools, #main .tools, .tools');
+      var t = barreERBM();
       if (t) { var b = document.createElement('button'); b.className = 'b p'; b.id = 'erzTab'; b.type = 'button'; b.textContent = '📈 Réalisé jour par jour'; b.onclick = open; t.insertBefore(b, t.firstChild); }
     }
   }
