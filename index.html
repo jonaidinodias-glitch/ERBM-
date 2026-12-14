@@ -2092,8 +2092,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sched(300)
 setInterval(()=>{if(!document.hidden)sync()},60000);
 sync();
 /* 2026.12.1 : accès des modules ajoutés (dalux-auto.js) aux fonctions de l'appli, en lecture – fait par Saïd */
-window.ERBM_HOOK={importDalux,logArr:()=>logArr(),get readonly(){return readonly},TK,etapes:l=>etapes(l),openPanel:id=>openPanel(id),importPlan};   /* 2026.12.2 : + TK, etapes (realise.js) · 2026.12.3 : + openPanel (suivi-planning.js), importPlan (ubikey-auto.js) */
+window.ERBM_HOOK={importDalux,logArr:()=>logArr(),get readonly(){return readonly},TK,etapes:l=>etapes(l),openPanel:id=>openPanel(id),importPlan,xlsxBlob,dl,get openId(){return S.open},getLog:id=>S.logs[id],saveLog:(id,o)=>{if(readonly)return false;save('logements',id,o);return true}};   /* 2026.12.5 : + xlsxBlob, dl, openId, getLog, saveLog (amiante-taches.js, historique.js) · 2026.12.2 : + TK, etapes (realise.js) · 2026.12.3 : + openPanel (suivi-planning.js), importPlan (ubikey-auto.js) */
 }
 </script>
-<script src="dtu.js"></script><script src="dalux-auto.js"></script><script src="realise.js"></script><script src="suivi-planning.js"></script><script src="ubikey-auto.js"></script><script src="vue3d.js"></script></body>
+<script src="dtu.js"></script><script src="dalux-auto.js"></script><script src="realise.js"></script><script src="suivi-planning.js"></script><script src="ubikey-auto.js"></script><script src="vue3d.js"></script><script src="amiante-taches.js"></script><script src="historique.js"></script><script src="journee.js"></script></body>
 </html>

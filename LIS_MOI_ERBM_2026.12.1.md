@@ -106,3 +106,38 @@ Bulles flottantes cliquables (planning, urgents, aujourd'hui, VT à valider, ré
 molette/pincer = zoom, clic droit/2 doigts = déplacer, appui sur une maison = carte + « Ouvrir la fiche ». Filtres GR/ATH, urgents.
 Testé (Chrome automatisé, iPhone et PC, 154 logements d'essai sur 12 rues) : rendu, rotation, zoom, sélection, ouverture fiche, 0 erreur.
 PAS testé : vraies données, iPhone réel (performance du canvas à vérifier).
+
+---
+# Mise à jour 2026.12.5 – 14/12/2026 (fait par Saïd) : « finalisation »
+| Fichier | État |
+|---|---|
+| `amiante-taches.js` | **nouveau** : ☢️ analyse amiante tâche par tâche + 📤 diags complémentaires. Bouton « 📤 Diags compl. (n) » (onglets Tableau et VT), bouton « ☢️ Amiante par tâche » dans chaque fiche logement, ou #amiante. |
+| `historique.js` | **nouveau** : 📜 Historique daté du logement (bouton dans la fiche) + 🗓️ Journal du chantier d'un jour donné (Tableau, Logements, #journal). PDF + CSV. Lecture seule. |
+| `journee.js` | **nouveau** : ☀️ Ma journée (Tableau, #journee) : brief du jour, 🔄 Tout récupérer (Dalux puis Ubikey), partager le brief, guide des modules. Lecture seule. |
+| `index.html` | `ERBM_HOOK` donne aussi `xlsxBlob`, `dl`, `openId`, `getLog`, `saveLog` + chargement des 3 modules. Rien d'autre. |
+| `sw.js` | cache `erbm-v7`. |
+
+Analyse amiante : travaux pris dans le planning intervenants (sauf « Non prévu », nettoyage, essais), la fiche travaux BPU,
+les provisions VTE (avec la pièce) et le curage VTE. Chaque travail → pièces + familles (sols, murs, plafonds, faïence,
+menuiseries ext., portes/escalier, conduits/VMC, électricité, toiture, planchers/voûtains), croisé avec le diag (`l.diag.mat`,
+`l.diag.nonvis`). Résultat : ☣️ amiante (SS3/SS4) · 🔴 non diagnostiqué · 🟠 à vérifier · ✔ couvert · ⚪ sans règle.
+Un travail « tout le logement » ne touche pas cave / combles / garage / extérieur sauf s'il les nomme.
+Logement sans diag importé → demande « Repérage amiante avant travaux complet ».
+Export : Excel 2 onglets (Demandes diag compl / Analyse complète), PDF client (impression), texte du mail.
+« ✅ Noter envoyé aujourd'hui » enregistre la date dans le logement (`l.dgc` + ligne de journal) : la zone n'est plus redemandée.
+HYPOTHÈSE à valider : le fichier diags ERBM ne liste pas chaque sondage → « couvert » = pièce visitée et aucun matériau
+amianté de la famille dans la pièce. Règles modifiables : tableaux `PIECES`, `FAM`, `REGLES_TK` en haut du module.
+
+Testé (Chrome automatisé, écran iPhone, 4 logements d'essai ATH/GR, avec et sans diag) : 3 modules, boutons, Excel relu,
+mail, marquage « demandé », historique (15 événements), journal du jour, brief, 16 onglets parcourus, 0 erreur JavaScript.
+PAS testé : vraies données du chantier (libellés réels des matériaux / zones non visitées), iPhone réel, impression PDF
+sur iPhone, « Tout récupérer » avec les vrais robots Google (enchaînement Dalux → Ubikey testé seulement à vide).
+En cas de problème : retirer `<script src="amiante-taches.js"></script><script src="historique.js"></script><script src="journee.js"></script>`.
+
+Ménage fait le 14/12/2026 (demande de Saïd) : `index 2.html`, `index 4.html`, `ERBM_index.html` et
+`BdC_ERBM_Mazingarbe_tr1.json` retirés du dépôt PUBLIC (ils restent dans l'historique GitHub et dans le zip
+ERBM_COMPLET_2026.12.5 ; le .json des bons de commande s'importe toujours depuis Réglages, à partir du PC).
+
+## Ce qui reste hors appli
+- API Dalux directe : clé « API identity » à demander à l'administrateur Dalux BBNE.
+- VTE vidéo annotée (façon Vizr) : chantier à part, pas commencé.
