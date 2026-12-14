@@ -70,3 +70,23 @@ Réalisé : compte les tâches intervenants au statut « Terminé » (date du pa
 l'étape) ; « Non prévu » exclu. Écran : aujourd'hui / hier / 7 j / total, barres 30 jours, tableau tâche × 14 jours,
 détail cliquable (UG, adresse, qui, entreprise, heure), filtres parcours + entreprise, export CSV.
 Testé (Chrome automatisé, iPhone et PC, 40 logements d'essai) : 0 erreur. PAS testé sur les vraies données du chantier.
+
+---
+# Mise à jour 2026.12.3 – 14/12/2026 (fait par Saïd)
+| Fichier | État |
+|---|---|
+| `suivi-planning.js` | **nouveau** : 🎯 Suivi du planning Ubikey (lecture seule). Bouton rond 🎯 avec le nombre de retards, bouton dans l'onglet Planning, ou #suivi. |
+| `ubikey-auto.js` | **nouveau** : 🔄 Ubikey → ERBM (onglet Planning) + bandeau « nouveau planning » à l'ouverture. Prend le .xlsx le plus récent du dossier Drive **ERBM_Ubikey**, l'importe avec l'import Ubikey existant, range les fichiers dans Importés. |
+| `robot-dalux/ERBM_Dalux.gs` | **v1.1** : sert aussi le dossier ERBM_Ubikey (.xlsx). À recoller dans le script Google puis « Gérer les déploiements › Nouvelle version » (l'URL ne change pas). |
+| `index.html` | ERBM_HOOK + openPanel, importPlan ; chargement des 2 modules. |
+| `sw.js` | cache `erbm-v5`. |
+
+Suivi du planning : chaque post-it Ubikey rattaché à une tâche est jugé sur sa date de FIN (ou de début) :
+en retard (fin dépassée, pas terminé, jours de retard, ce qui bloque = tâche d'avant pas finie), aujourd'hui, demain,
+cette semaine, fait en retard (terminé après la fin prévue), respect par entreprise (% à temps, retard moyen),
+message de relance / programme par entreprise (copier ou partager), export CSV, un appui = ouvre le logement.
+Post-it barré dans Ubikey = fait. Post-its libres et jalons : non comptés.
+
+Testé (Chrome automatisé, iPhone) : suivi avec 4 logements d'essai (retard, fait en retard, aujourd'hui, demain, blocage,
+relance, ouverture du logement), import auto avec un VRAI export Ubikey (S47) via un faux robot : bandeau, import,
+rangement des 2 fichiers, 0 erreur. PAS testé : robot Google v1.1 réel, vraies données du chantier.
