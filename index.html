@@ -2091,7 +2091,9 @@ addEventListener('online',()=>sched(500));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sched(300)});
 setInterval(()=>{if(!document.hidden)sync()},60000);
 sync();
+/* 2026.12.1 : accès des modules ajoutés (dalux-auto.js) aux fonctions de l'appli, en lecture – fait par Saïd */
+window.ERBM_HOOK={importDalux,logArr:()=>logArr(),get readonly(){return readonly}};
 }
 </script>
-</body>
+<script src="dtu.js"></script><script src="dalux-auto.js"></script></body>
 </html>
