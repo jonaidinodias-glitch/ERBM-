@@ -52,3 +52,21 @@ serveur est en 5.6 : **ne pas le recoller dans Apps Script**. À retirer du dép
    l'administrateur Dalux de l'entreprise (licence entreprise).
 3. Fonctions d'Évolud à porter ensuite : analyse amiante par tâche + extraction des demandes de diag complémentaire,
    indicateur journalier du réalisé.
+
+---
+# Mise à jour 2026.12.2 – 14/12/2026 (fait par Saïd)
+| Fichier | État |
+|---|---|
+| `realise.js` | **nouveau** : 📈 Réalisé jour par jour (lecture seule). Bouton rond 📈 + bouton « Réalisé jour par jour » dans l'onglet Tableau, ou #realise. |
+| `index.html` | `ERBM_HOOK` donne aussi `TK` et `etapes` (lecture) + chargement de realise.js. Rien d'autre. |
+| `dalux-auto.js` | 1.1 : anti-doublon par fichier Drive (les noms Dalux « 00VTINT - copierN.pdf » se répètent). |
+| `sw.js` | cache `erbm-v4`. |
+| `Code.gs` | **retiré du dépôt public** (clés). Attention : il reste dans l'historique GitHub → changer la clé du serveur si besoin (impacte Évolud). |
+
+Robot Dalux installé le 14/12 (script « ERBM_DALUX », compte jonaidinodias@gmail.com) : test réel 13 VT sur 14 importées
+(la 14e = N° 36 Rue de la Somme, sans logement correspondant). URL et clé : dans les réglages ⚙️ de l'appli (pas dans ce dépôt public).
+
+Réalisé : compte les tâches intervenants au statut « Terminé » (date du passage à Terminé) et les étapes cochées (date de
+l'étape) ; « Non prévu » exclu. Écran : aujourd'hui / hier / 7 j / total, barres 30 jours, tableau tâche × 14 jours,
+détail cliquable (UG, adresse, qui, entreprise, heure), filtres parcours + entreprise, export CSV.
+Testé (Chrome automatisé, iPhone et PC, 40 logements d'essai) : 0 erreur. PAS testé sur les vraies données du chantier.
